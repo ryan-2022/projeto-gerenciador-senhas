@@ -1,0 +1,150 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciador de senhas · Gestão de riscos</title>
+  <meta name="description" content="Consulte os sete riscos do projeto, a matriz de prioridades e as ações propostas pela equipe.">
+  <link rel="stylesheet" href="./painel.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 32 36" width="26" height="31" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M16 2 30 7v9q0 11-14 18Q2 27 2 16V7Z"/>
+        <path d="m9 17 5 5 9-10"/>
+      </svg>
+      Gestão de riscos
+    </a>
+    <a class="repo" href="https://github.com/ryan-2022/projeto-gerenciador-senhas">GitHub ↗</a>
+  </div>
+</header>
+<nav aria-label="Documentação">
+  <div class="wrap">
+    <a href="#inicio">Visão geral</a>
+    <a href="#identificacao">Identificação</a>
+    <a href="#analise">Análise</a>
+    <a href="#respostas">Respostas</a>
+    <a href="#relatorio">Relatório</a>
+  </div>
+</nav>
+<main class="wrap">
+  <section id="inicio">
+    <div class="hero">
+      <div>
+        <span class="tag">Prazo em risco</span>
+        <h1>Gerenciador de senhas</h1>
+        <p>A verificação de senhas vazadas está instável. Com a equipe sobrecarregada, é preciso decidir quais mudanças no cadastro entram nesta entrega.</p>
+        <a class="cta" href="#relatorio">Ver relatório e decisões &nbsp; →</a>
+      </div>
+      <svg class="art" viewBox="0 0 360 270" aria-hidden="true">
+        <defs>
+          <linearGradient id="shield" x2=".85" y2="1">
+            <stop stop-color="#92f4de"/><stop offset="1" stop-color="#1b9d9c"/>
+          </linearGradient>
+          <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#81e8d2" opacity=".4"/>
+          </pattern>
+        </defs>
+        <rect width="360" height="270" fill="url(#dots)"/>
+        <g fill="none" stroke="#68d8cf" opacity=".5">
+          <circle cx="180" cy="135" r="124" stroke-dasharray="3 7"/>
+          <circle cx="180" cy="135" r="106"/>
+          <path d="M10 100h45l40 40h172l35 35h48M28 185h30l25-25h195l40-60h26"/>
+        </g>
+        <g fill="#70efcd">
+          <circle cx="10" cy="100" r="4"/><circle cx="350" cy="175" r="4"/>
+          <circle cx="93" cy="75" r="5"/><circle cx="267" cy="196" r="5"/>
+        </g>
+        <path fill="url(#shield)" stroke="#b4fff1" stroke-width="2" d="M180 40q-32 23-77 30v54q0 70 77 106 77-36 77-106V70q-45-7-77-30"/>
+        <path fill="#0d3645" d="M180 56q-31 19-64 25v43q0 59 64 91 64-32 64-91V81q-33-6-64-25"/>
+        <path d="M158 129v-15a22 22 0 0 1 44 0v15" stroke="#c5fff5" stroke-width="9" fill="none"/>
+        <rect x="144" y="121" width="72" height="54" rx="10" fill="url(#shield)"/>
+        <path d="M176 151a8 8 0 1 1 8 0v9h-8Z" fill="#0d3645"/>
+      </svg>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Prioridades da equipe</h2>
+        <p>7 riscos identificados</p>
+        <div class="priority red">
+          <strong>Imediata</strong><span>R01 · R06</span>
+          <p>Estabilizar a integração e rever a carga de trabalho.</p>
+        </div>
+        <div class="priority orange">
+          <strong>Alta</strong><span>R02 · R04 · R07</span>
+          <p>Testar os avisos, as regras de cadastro e o acesso ao cofre.</p>
+        </div>
+        <div class="priority yellow">
+          <strong>Média</strong><span>R03 · R05</span>
+          <p>Confirmar as regras e verificar os alertas de senha fraca ou repetida.</p>
+        </div>
+        <a href="#respostas">Consultar plano de respostas →</a>
+      </section>
+      <section class="card">
+        <h2>Matriz de riscos</h2>
+        <p>Probabilidade nas linhas e impacto nas colunas</p>
+        <table class="matrix" aria-label="Probabilidade por impacto">
+          <thead><tr><td></td><th>Baixo</th><th>Médio</th><th>Alto</th></tr></thead>
+          <tbody>
+            <tr><th>Alta</th><td>—</td><td>—</td><td class="red">R01 R06</td></tr>
+            <tr><th>Média</th><td>—</td><td class="yellow">R03 R05</td><td class="orange">R02 R04 R07</td></tr>
+            <tr><th>Baixa</th><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <a href="#analise">Ver análise completa →</a>
+      </section>
+    </div>
+    <section class="card">
+      {% capture resumo %}{% include_relative README.md %}{% endcapture %}
+      {{ resumo | split: "## O projeto" | last | split: "## Prioridades" | first | prepend: "## O projeto" | markdownify }}
+      <p><strong>Equipe</strong> · 4 desenvolvedores e 1 tester</p>
+      <a href="#identificacao">Conhecer os sete riscos →</a>
+    </section>
+  </section>
+  <article class="card" id="identificacao">
+    {% capture texto %}{% include_relative riscos/identificacao.md %}{% endcapture %}
+    {{ texto | markdownify }}
+  </article>
+  <article class="card" id="analise">
+    {% capture texto %}{% include_relative riscos/analise.md %}{% endcapture %}
+    {{ texto | replace: "identificacao.md", "#identificacao" | markdownify }}
+  </article>
+  <article class="card" id="respostas">
+    {% capture texto %}{% include_relative riscos/respostas.md %}{% endcapture %}
+    {{ texto | replace: "analise.md", "#analise" | markdownify }}
+  </article>
+  <article class="card" id="relatorio">
+    {% capture texto %}{% include_relative comunicacao/status-stakeholders.md %}{% endcapture %}
+    {{ texto | replace: "../riscos/respostas.md", "#respostas" | markdownify }}
+  </article>
+</main>
+<footer class="wrap"><a href="#inicio">↑ Voltar à visão geral</a></footer>
+<script>
+  const links = document.querySelectorAll('nav a');
+  function showSection() {
+    const hash = Array.from(links).some(link => link.hash === location.hash) ? location.hash : '#inicio';
+    for (const link of links) {
+      const active = link.hash === hash;
+      document.querySelector(link.hash).hidden = !active;
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+  }
+  for (const table of document.querySelectorAll('article table')) {
+    const frame = document.createElement('div');
+    frame.className = 'scroll';
+    frame.tabIndex = 0;
+    table.before(frame);
+    frame.append(table);
+  }
+  window.addEventListener('hashchange', showSection);
+  showSection();
+</script>
+</body>
+</html>

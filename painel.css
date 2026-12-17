@@ -1,0 +1,79 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f6fa; color: #162c42; font: 16px/1.55 "Segoe UI",system-ui,sans-serif }
+.wrap { width: min(1120px,92%); margin: auto }
+a { color: #006d68; text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #319ee6; outline-offset: 3px }
+header, nav { background: white }
+.top, .brand, nav .wrap, .priority { display: flex; align-items: center }
+.top { justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #edf0f5 }
+.brand { gap: 10px; font-size: 20px; letter-spacing: -.6px; font-weight: 750; color: #122c42 }
+.brand svg { color: #00847d }
+.repo { padding: 6px 14px; border: 1px solid #dce3eb; border-radius: 9px; font-size: 14px; color: #2d435b }
+nav { border-bottom: 1px solid #dee5ed }
+nav .wrap { gap: 30px; flex-wrap: wrap; row-gap: 0 }
+nav a { font-size: 15px; padding: 14px 0 12px; color: #53667b; border-bottom: 3px solid transparent }
+nav a[aria-current], nav a:hover { color: #006d68; border-color: #00887f; text-decoration: none }
+main { padding-top: 28px }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 4%; border-radius: 22px; background: radial-gradient(circle at 82% 44%, #135062,transparent 38%),#0d263b; color: white }
+.art { width: 34%; flex: none; margin-block: -22px }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 20px; background: #ffc77919; color: #ffd18c; font-size: 13px; font-weight: 650 }
+.tag:before, .priority strong:before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor }
+h1,h2,h3 { line-height: 1.2; letter-spacing: -.035em; margin: 0 }
+h1 { font-size: clamp(26px,3.4vw,42px) }
+.hero h1 { margin: 14px 0 10px; font-size: clamp(30px,4.1vw,48px) }
+.hero p { max-width: 605px; margin: 0 0 22px; color: #d2e1eb }
+.cta { display: inline-block; color: #093136; background: #74efce; padding: 11px 18px; border-radius: 9px; font-size: 15px; font-weight: 700 }
+.cta:hover { background: #adf7de; text-decoration: none }
+.grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 22px; margin: 22px 0 }
+.card { min-width: 0; padding: clamp(20px,2.35vw,32px); background: white; border: 1px solid #e0e7ee; border-radius: 18px; box-shadow: 0 4px 12px #1d344105 }
+.grid .card { display: flex; flex-direction: column }
+.card h2 { font-size: 23px }
+.grid .card > p { margin: 5px 0 16px; color: #566980; font-size: 14px }
+.card > a { font-size: 15px; margin-top: auto }
+.red { --ink: #af293b; --bg: #ffe2e5 }
+.orange { --ink: #a64009; --bg: #ffead9 }
+.yellow { --ink: #805800; --bg: #fff3c2 }
+.priority { border-top: 1px solid #e6edf3; padding: 12px 0; flex-wrap: wrap; justify-content: space-between }
+.priority strong { color: var(--ink); display: inline-flex; align-items: center; gap: 8px }
+.priority span { font-size: 13px; color: #53667b; font-weight: 600 }
+.priority p { width: 100%; margin: 4px 0; font-size: 15px; color: #395169 }
+.matrix { width: 100%; table-layout: fixed; border-spacing: 5px; font-size: 14px; margin: 0 0 18px; flex-grow: 1 }
+.matrix th { font-weight: 600; color: #51647a }
+.matrix th:first-child { text-align: left }
+.matrix td:first-child { width: 17% }
+.matrix tbody td { border-radius: 8px; height: 68px; padding: 4px; background: var(--bg,#f1f5f8); color: var(--ink,#8999a9); text-align: center; font-weight: bold; word-spacing: 3px }
+.card h2:not(:first-child) { margin-top: 1.5em }
+article h3 { margin-top: 1.6em }
+article p, li { max-width: 82ch }
+li { margin: .6em 0 }
+blockquote { margin: 22px 0; padding: 14px 20px; border-left: 4px solid #148e84; background: #edf9f7; border-radius: 0 10px 10px 0 }
+blockquote p { margin: 0 }
+.scroll { overflow-x: auto; margin: 20px 0 }
+article table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px }
+article th, article td { padding: 13px; border-bottom: 1px solid #e0e7ee; vertical-align: top }
+article th { background: #edf3f7 }
+article td { min-width: 150px }
+article td:first-child { min-width: 64px }
+article tbody tr:hover { background: #f8fafc }
+footer { padding: 24px 0 36px; font-size: 14px }
+@media(max-width: 850px) {
+  .grid { grid-template-columns: 1fr }
+  .art { width: 29% }
+  .matrix tbody td { height: 56px }
+}
+@media(max-width: 640px) {
+  nav .wrap { gap: 0 18px }
+  nav a { font-size: 14px; padding: 9px 0 6px }
+  .top { padding: 14px 0 }
+  .brand { font-size: 17px }
+  main { padding-top: 16px }
+  .hero { padding: 23px }
+  .art { display: none }
+  .grid { gap: 16px; margin: 16px 0 }
+  .matrix { font-size: 12px; border-spacing: 3px }
+  .matrix tbody td { word-spacing: 0 }
+  .card h2 { font-size: 20px }
+  article ul, article ol { padding-left: 21px }
+  .card { padding: 17px }
+}
