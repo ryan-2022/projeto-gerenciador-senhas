@@ -8,6 +8,8 @@
 
 ## O projeto
 
+Este estudo se baseia em um gerenciador de senhas que comecei a desenvolver no meu emprego anterior. Para o exercício, analiso os riscos do projeto na fase intermediária de desenvolvimento. As ações e os responsáveis indicados no plano são propostas para esse cenário.
+
 O aplicativo permite criar uma conta, fazer login e guardar senhas em um cofre criptografado. Também inclui um gerador de senhas fortes, alertas de senhas fracas ou repetidas e uma consulta a um serviço externo para verificar se uma senha apareceu em vazamentos.
 
 ## Objetivo do exercício
@@ -32,3 +34,9 @@ Identificar o que pode comprometer a entrega e o uso do aplicativo, avaliar a pr
 | [comunicacao/status-stakeholders.md](comunicacao/status-stakeholders.md) | O andamento do projeto e as decisões sobre cadastro e prazo. |
 
 Os mesmos códigos, de **R01** a **R07**, permitem acompanhar cada risco em todos os documentos.
+
+## Como usei a IA generativa
+
+Na revisão dos documentos, usei a IA para comparar os sete riscos com a matriz de prioridades, o plano de respostas e o relatório de andamento. Essa comparação mostrou que **R03** e **R05** já tinham ações e responsáveis, mas faltava explicar a estratégia escolhida para cada um.
+
+Um cuidado importante foi distinguir uma condição já observada de uma consequência possível. A instabilidade do serviço de consulta é um problema atual. O atraso da integração (**R01**) e a possibilidade de alguém interpretar uma consulta incompleta como sinal de que a senha é segura (**R02**) são riscos distintos. A probabilidade e o impacto são estimativas qualitativas. Cabe à equipe validá-las com base no comportamento do serviço e nos resultados dos testes.
