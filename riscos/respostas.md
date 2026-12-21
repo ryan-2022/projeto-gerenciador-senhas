@@ -56,9 +56,22 @@
 - [ ] Verificar o login, a abertura do cofre e a consulta de senhas salvas após as alterações.
 - [ ] Se uma falha impedir o acesso à conta ou ao cofre, suspender a liberação até corrigir o problema e repetir os testes.
 
-## 🟡 Acompanhamento dos riscos de prioridade média
+## 🟡 Prioridade média
 
-| Risco | Ação proposta | Responsável |
-| :--- | :--- | :--- |
-| **R03** · Retrabalho no cadastro | Confirmar as regras antes de iniciar os ajustes previstos em R04. | Desenvolvedor do cadastro [a definir] |
-| **R05** · Ausência de alertas | Testar se os alertas de senha fraca ou repetida aparecem antes de salvar a senha no novo fluxo. | Tester |
+### R03 · Retrabalho no cadastro
+
+**Estratégia** — Mitigar. Confirmar as regras com os stakeholders antes de alterar o cadastro reduz a chance de a equipe ter de refazer telas e testes por diferenças de interpretação.
+
+**Responsável** — Desenvolvedor do cadastro [a definir].
+
+- [ ] Registrar as regras solicitadas e confirmar quais devem entrar nesta entrega.
+- [ ] Antes de iniciar os ajustes previstos em R04, validar com os stakeholders exemplos de senhas fictícias que o cadastro deve aceitar ou recusar.
+
+### R05 · Ausência de alertas
+
+**Estratégia** — Mitigar. Testes de regressão ajudam a detectar se uma mudança no cadastro passou a permitir que o usuário salve uma senha fraca ou repetida sem receber o aviso.
+
+**Responsável** — Tester.
+
+- [ ] Testar separadamente uma senha fictícia fraca e uma senha fictícia já cadastrada. Em cada caso, conferir se o aviso correspondente aparece antes de salvar.
+- [ ] Repetir o teste com uma senha forte e inédita para conferir se o aplicativo evita alertas indevidos.
